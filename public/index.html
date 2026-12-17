@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>現代軟體工程 課程作業與期末專案統整</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    :root{--bg:#F4F6F8;--card:#FFFFFF;--accent:#246B8E;}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:#111}
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+    img{max-width:100%;display:block}
+    @media(max-width:768px){.grid{grid-template-columns:1fr!important}}
+    .card{border-radius:12px;overflow:hidden;margin:8px 0;background:var(--card)}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;background:var(--card);border-bottom:1px solid #e0e5ea}
+    .nav h1{font-size:1.5rem;font-weight:700;color:#111}
+    .nav-links a{margin-left:24px;font-weight:500;color:#475467;font-size:0.95rem}
+    .nav-links a:hover{color:var(--accent)}
+    .hero{padding:60px 30px;text-align:center;background:linear-gradient(135deg,var(--accent) 0%,#1a5277 100%);color:#fff;margin:30px 0}
+    .hero h2{font-size:2.5rem;margin-bottom:16px}
+    .hero p{font-size:1.1rem;opacity:0.9;margin-bottom:32px}
+    .stats{padding:0 30px;margin:30px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+    .stat-card{background:var(--card);padding:24px;border-radius:12px;text-align:center;transition:transform .2s}
+    .stat-card:hover{transform:translateY(-4px)}
+    .stat-number{font-size:2.5rem;font-weight:800;color:var(--accent);margin-bottom:8px}
+    .stat-label{color:#666;font-size:0.9rem;text-transform:uppercase}
+    .filter{padding:0 30px;margin:30px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:center;flex-wrap:wrap}
+    .filter-btn{background:#f1f3f6;border:none;padding:8px 16px;border-radius:8px;font-size:0.85rem;color:#475467;cursor:pointer;transition:all .2s}
+    .filter-btn.active,.filter-btn:hover{background:var(--accent);color:#fff}
+    .projects{padding:0 30px;margin:30px 0}
+    .project-category{margin-bottom:40px}
+    .project-category h3{font-size:1.2rem;margin-bottom:20px;color:#111;border-bottom:1px solid #e0e5ea;padding-bottom:8px}
+    .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+    .project-card{border:1px solid #e0e5ea;border-radius:12px;overflow:hidden;transition:box-shadow .2s}
+    .project-card:hover{border-color:var(--accent);box-shadow:0 4px 12px rgba(36,107,142,0.15)}
+    .project-header{background:#f8fafc;padding:20px;border-bottom:1px solid #e0e5ea}
+    .project-header h4{font-size:1rem;font-weight:600;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .project-meta{padding:0 20px 20px;color:#666;font-size:0.85rem}
+    .project-meta span{margin-right:12px}
+    .timeline{padding:0 30px;margin:30px 0;position:relative}
+    .timeline::before{content:'';position:absolute;left:30px;width:2px;height:100%;background:#246B8E;top:-30px;bottom:-30px}
+    .timeline-item{padding-left:40px;margin-bottom:40px;position:relative}
+    .timeline-item::before{content:'';position:absolute;left:18px;top:12px;width:8px;height:8px;border-radius:50%;background:#246B8E;border:3px solid var(--bg)}
+    .timeline-item h4{font-size:1rem;margin-bottom:4px;color:#111}
+    .timeline-item p{color:#666;font-size:0.9rem}
+    .nav-mobile{display:none}
+    @media(max-width:600px){.nav-links{display:none}.nav-mobile{display:block}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <h1>HTL Portfolio</h1>
+    <nav class="nav-links">
+      <a href="#overview">總覽</a>
+      <a href="#projects">作業統整</a>
+      <a href="#final">期末專案</a>
+      <a href="#context">學習脈絡</a>
+    </nav>
+    <div class="nav-mobile">Menu</div>
+  </header>
+
+  <section class="hero" id="hero">
+    <h2>現代軟體工程 課程作業與期末專案統整</h2>
+    <p>以 Cloudflare Workers + TypeScript + Durable Objects 實作的單房間競拍展示台</p>
+  </section>
+
+  <section class="stats" id="stats">
+    <div class="stat-card">
+      <div class="stat-number">14</div>
+      <div class="stat-label">專案總數</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">9</div>
+      <div class="stat-label">完成週數</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">6</div>
+      <div class="stat-label">技術棧</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">1</div>
+      <div class="stat-label">部署平台</div>
+    </div>
+  </section>
+
+  <section class="filter" id="filter">
+    <button class="filter-btn active" data-filter="all">全部</button>
+    <button class="filter-btn" data-filter="curl">curl</button>
+    <button class="filter-btn" data-filter="flask">Flask</button>
+    <button class="filter-btn" data-filter="docker">Docker</button>
+    <button class="filter-btn" data-filter="git">Git</button>
+    <button class="filter-btn" data-filter="lean">Lean</button>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="project-category">
+      <h3>作業統整</h3>
+      <div class="project-grid">
+        <div class="project-card">
+          <div class="project-header"><h4>curl01</h4></div>
+          <div class="project-meta"><span>Python</span><span>curl</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>sp02</h4></div>
+          <div class="project-meta"><span>Flask</span><span>SQLite</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>git04</h4></div>
+          <div class="project-meta"><span>Git</span><span>flow</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>docker06</h4></div>
+          <div class="project-meta"><span>Docker</span><span>microservices</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>test07</h4></div>
+          <div class="project-meta"><span>Testing</span><span>Web</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>lean-minilib</h4></div>
+          <div class="project-meta"><span>Lean</span><span>math</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>final</h4></div>
+          <div class="project-meta"><span>Workers</span><span>Auction</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-category">
+      <h3>期中作業</h3>
+      <div class="project-grid">
+        <div class="project-card">
+          <div class="project-header"><h4>Week 1: curl</h4></div>
+          <div class="project-meta"><span>Week 1</span><span>curl & HTTP</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>Week 2: 校務系統</h4></div>
+          <div class="project-meta"><span>Week 2</span><span>Flask & 選課系統</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>Week 3: 有價值專案</h4></div>
+          <div class="project-meta"><span>Week 3</span><span>專案開發</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>Week 4: git flow</h4></div>
+          <div class="project-meta"><span>Week 4</span><span>Git flow</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>Week 6: docker</h4></div>
+          <div class="project-meta"><span>Week 6</span><span>Docker</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>Week 7: 網站測試</h4></div>
+          <div class="project-meta"><span>Week 7</span><span>Website Testing</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>Week 8: 有價值專案</h4></div>
+          <div class="project-meta"><span>Week 8</span><span>專案開發</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-header"><h4>Week 9: cloudflare 網站專案</h4></div>
+          <div class="project-meta"><span>Week 9</span><span>Cloudflare</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline" id="context">
+    <div class="timeline">
+      <div class="timeline-item">
+        <h4>第 1 週</h4>
+        <p>curl - HTTP requests with Python</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第 2 週</h4>
+        <p>校務系統 - Flask + SQLite 學生選課系統</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第 3 週</h4>
+        <p>有價值專案 - 專案規劃與開發</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第 4 週</h4>
+        <p>git flow - 版本控制工作流</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第 5 週</h4>
+        <p>(放假)</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第 6 週</h4>
+        <p>docker - 微服務系統與 Docker Compose</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第 7 週</h4>
+        <p>網站測試 - E2E 測試與品質保證</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第 8 週</h4>
+        <p>有價值專案 - 第二次開發迭代</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第 9 週</h4>
+        <p>cloudflare 網站專案 - Workers 部署</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (()=>{const all='all';const filters=document.querySelectorAll('.filter-btn');const cards=document.querySelectorAll('.project-card');filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');const filter=b.dataset.filter;cards.forEach(c=>{const t=c.querySelector('.project-meta').textContent.toLowerCase();c.style.display=filter===all||t.includes(filter)?'':'none'})}))())()
+  </script>
+</body>
+</html>

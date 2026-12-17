@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>手機出價｜即時競拍展示台</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/bid.css" />
+    <script>window.AUCTION_API_BASE = "";</script>
+    <script type="module" src="/assets/bid.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">✦</span> 即時競拍展示台</div>
+        <span class="status-dot" id="socket-status">連線中</span>
+      </header>
+
+      <div class="page-head">
+        <h1>手機出價</h1>
+        <p>輸入暱稱後即可快速加價，畫面會立即告訴你是否領先。</p>
+      </div>
+
+      <section class="card">
+        <div class="nickname-row">
+          <input id="nickname" maxlength="24" placeholder="輸入你的暱稱" autocomplete="nickname" />
+          <button class="btn" id="save-nickname" type="button">儲存</button>
+        </div>
+        <div class="hint" id="nickname-locked" hidden></div>
+
+        <div class="bid-hero">
+          <h2 class="item-name" id="item-name">等待品項設定</h2>
+          <div class="bid-price" id="price">0</div>
+          <div class="bid-timer" id="timer">剩餘 00:00</div>
+          <div style="margin-top: 10px"><span class="badge idle" id="phase-badge">待開始</span></div>
+        </div>
+
+        <div class="feedback" id="feedback" role="status">尚未出價</div>
+
+        <div class="quick-grid" style="margin-top: 18px">
+          <button class="btn primary quick" id="bid-min" type="button">+1 階</button>
+          <button class="btn quick" id="bid-double" type="button">+2 階</button>
+          <button class="btn quick" id="bid-five" type="button">+5 階</button>
+          <button class="btn quick" id="bid-ten" type="button">+10 階</button>
+        </div>
+
+        <div class="field" style="margin-top: 18px">
+          <label for="custom-amount">自訂金額（下次最低出價：<b id="minimum">--</b>）</label>
+          <div class="nickname-row">
+            <input id="custom-amount" type="number" min="0" step="1" placeholder="輸入金額" />
+            <button class="btn primary" id="bid-custom" type="button">出價</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 20px">
+        <h2>最近出價</h2>
+        <div class="bid-feed" id="bid-feed"></div>
+      </section>
+    </div>
+  </body>
+</html>

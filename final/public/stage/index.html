@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>投影幕主控台｜即時競拍展示台</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/stage.css" />
+    <script>window.AUCTION_API_BASE = "";</script>
+    <script src="/assets/qrcode.js"></script>
+    <script type="module" src="/assets/stage.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">✦</span> 即時競拍展示台</div>
+
+        <div style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%);">
+          <button id="fullscreen-btn" class="btn ghost" title="全螢幕投影">🗖</button>
+        </div>
+      </header>
+
+      <span class="status-dot" id="socket-status">連線中</span>
+
+      <div class="page-head">
+        <h1>投影幕主控台</h1>
+        <p>掃描 QR Code 用手機參與出價，畫面會即時同步倒數、最高價與出價紀錄。</p>
+      </div>
+
+      <div class="stage-hero">
+        <section class="card stage-main">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+            <h2 class="item-name" id="item-name">等待品項設定</h2>
+            <span class="badge idle" id="phase-badge">待開始</span>
+          </div>
+          <div>
+            <div class="price-label">目前最高價</div>
+            <div class="price-display" id="price">0</div>
+            <div class="leader-line">領先者：<b id="leader">--</b></div>
+          </div>
+          <div>
+            <div class="timer-line">
+              <span class="timer-label">剩餘時間</span>
+              <span class="timer" id="timer">00:00</span>
+            </div>
+            <div class="progress" style="margin-top: 10px"><i id="progress-bar"></i></div>
+            <p class="hint" id="stage-hint">請至管理後台設定並開始競拍。</p>
+          </div>
+        </section>
+
+        <aside class="card qr-card">
+          <h2>手機出價入口</h2>
+          <div class="qr-box" id="qr-code"></div>
+          <a id="bid-link" href="/bid" target="_blank" rel="noopener">手機出價</a>
+          <p class="hint">手機與此畫面需可連到同一個服務網址。</p>
+        </aside>
+      </div>
+
+      <div class="grid two" style="margin-top: 24px">
+        <section class="card">
+          <h2>即時出價紀錄 <span class="hint" id="bid-count">(0)</span></h2>
+          <div class="feed" id="bid-feed"></div>
+        </section>
+        <section class="card">
+          <h2>得標資訊</h2>
+          <div class="kv"><span>出價人數</span><strong id="participants">0</strong></div>
+          <div class="kv"><span>延長次數</span><strong id="extensions">0</strong></div>
+          <div class="kv"><span>得標結果</span><strong id="winner">尚未結標</strong></div>
+          <p class="hint" style="margin-top: 16px">由管理後台提早結標或倒數歸零後，得標結果會在此以動畫呈現。</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="winner-overlay" id="winner-overlay">
+      <div class="winner-card" id="winner-card">
+        <div class="winner-kicker">本輪得標公布</div>
+        <div class="winner-title">恭喜得標</div>
+        <div class="winner-name" id="rolling-name">?</div>
+        <div class="winner-amount-label">最終得標金額</div>
+        <div class="winner-amount" id="winner-amount">0</div>
+        <button class="btn ghost" id="close-overlay" type="button" style="margin-top: 24px">關閉</button>
+      </div>
+    </div>
+  </body>
+</html>

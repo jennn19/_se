@@ -1,0 +1,14 @@
+{
+  "name": "htl-portfolio",
+  "version": "1.0.0",
+  "description": "HTL Portfolio - 即時多人競拍與結標展示台",
+  "main": "index.html",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler publish"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}

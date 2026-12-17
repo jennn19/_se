@@ -1,0 +1,22 @@
+{
+  "name": "auction-live-stage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "simulate": "node scripts/simulate-bids.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.12.0",
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "qrcode-generator": "^2.0.4",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.174.0"
+  }
+}

@@ -1,0 +1,271 @@
+.stage-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 24px;
+}
+
+.stage-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.item-name {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 800;
+  margin: 0;
+}
+
+.price-label,
+.timer-label {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.price-display {
+  font-size: clamp(58px, 11vw, 148px);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 42px rgba(255, 209, 102, 0.22);
+}
+
+.leader-line {
+  font-size: clamp(18px, 2.6vw, 30px);
+  font-weight: 700;
+}
+
+.leader-line b {
+  color: var(--green);
+}
+
+.timer-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.timer {
+  font-size: clamp(30px, 5vw, 56px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer.urgent {
+  color: var(--pink);
+}
+
+.progress {
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.progress > i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--green), var(--gold), var(--pink));
+  transition: width 0.15s linear;
+}
+
+.qr-card {
+  text-align: center;
+}
+
+.qr-box {
+  background: #fff;
+  padding: 14px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin: 14px 0 10px;
+}
+
+.qr-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.qr-card a {
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.feed {
+  display: grid;
+  gap: 8px;
+  max-height: 340px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.feed-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 15px;
+}
+
+.feed-item.top {
+  background: rgba(255, 209, 102, 0.15);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+}
+
+.feed-item .amount {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+
+.feed-empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.winner-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  z-index: 30;
+  background: rgba(4, 8, 20, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.winner-overlay.show {
+  display: grid;
+}
+
+.winner-card {
+  position: relative;
+  text-align: center;
+  padding: 54px clamp(24px, 6vw, 80px);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  background: linear-gradient(160deg, #1b2448, #301a46);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.6);
+}
+
+.winner-kicker {
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  font-size: 13px;
+}
+
+.winner-title {
+  margin-top: 10px;
+  font-size: clamp(26px, 5vw, 52px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.winner-name {
+  margin: 14px 0 8px;
+  font-size: clamp(44px, 9vw, 100px);
+  font-weight: 900;
+  color: var(--gold);
+  animation: pop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.winner-amount-label {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+}
+
+.winner-amount {
+  margin-top: 6px;
+  font-size: clamp(30px, 6vw, 68px);
+  font-weight: 900;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 32px rgba(61, 220, 151, 0.35);
+}
+
+.winner-card.celebrate {
+  animation: cardBounce 0.9s cubic-bezier(0.2, 1.4, 0.35, 1), cardGlow 1.6s ease-in-out infinite alternate;
+}
+
+.rolling {
+  animation: blink 0.16s linear infinite;
+}
+
+.confetti {
+  position: absolute;
+  top: -26px;
+  width: 9px;
+  height: 18px;
+  border-radius: 2px;
+  animation: fall 1.9s ease-in forwards;
+}
+
+.sparkle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  animation: burst 1.3s ease-out forwards;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(420px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cardBounce {
+  0% { transform: scale(0.65) translateY(40px); opacity: 0; }
+  60% { transform: scale(1.08) translateY(-8px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes cardGlow {
+  from { box-shadow: 0 20px 70px rgba(255, 209, 102, 0.18); }
+  to { box-shadow: 0 30px 120px rgba(255, 209, 102, 0.55), 0 0 80px rgba(61, 220, 151, 0.28); }
+}
+
+@keyframes burst {
+  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); opacity: 0; }
+}
+
+@media (max-width: 860px) {
+  .stage-hero {
+    grid-template-columns: 1fr;
+  }
+}

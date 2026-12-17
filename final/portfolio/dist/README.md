@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "se-course-portfolio" generated at 2026-12-17T17:06:30.095Z.

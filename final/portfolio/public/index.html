@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>現代軟體工程｜課程作業與期末專案統整</title>
+  <meta name="description" content="依實際專案掃描結果整理的現代軟體工程課程作業作品集。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="回到頂部">
+        <span class="brand-mark">SE</span>
+        <span class="brand-name">課程作業整理</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#overview">總覽</a>
+        <a href="#assignments">作業統整</a>
+        <a href="#final-project">期末專案</a>
+        <a href="#timeline">學習脈絡</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="overview">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>MODERN SOFTWARE ENGINEERING PORTFOLIO</p>
+          <h1>現代軟體工程<br><span class="title-accent">課程作業與期末專案統整</span></h1>
+          <p class="hero-desc" id="heroDesc">
+            依實際掃描專案目錄整理而成。本次掃描涵蓋 01–14 中實際存在的作業資料夾（03、08、09、10、11、12、13），內容橫跨前端待辦應用、Cloudflare Workers AI 食譜服務、LLM/Agent 學習筆記與 Lean 形式化證明筆記；另有 curl01、sp02、git04、docker06、test07、lean-minilib 等實作專案一併納入盤點。根目錄目前未找到 <code>期中作業.md</code>、<code>期末作業.md</code> 與 IC 設計的 <code>EDA.pdf</code>，相關區塊將依實際狀態誠實呈現。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#assignments">瀏覽作業</a>
+            <a class="btn btn-secondary" href="#final-project">查看期末專案</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-card">
+            <div class="panel-label">SCAN SNAPSHOT</div>
+            <ul class="panel-list" id="snapshotList">
+              <li><span class="dot"></span><span>掃描範圍：01–14 資料夾、根目錄文件</span></li>
+              <li><span class="dot"></span><span>已排除：.DS_Store、.git、.gitignore、LICENSE</span></li>
+              <li><span class="dot"></span><span>資料來源：實際檔案 / README / 程式碼</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="container stats" id="statsGrid" aria-label="統計數據">
+        <!-- JS render -->
+      </div>
+    </section>
+
+    <section class="section" id="assignments">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span>ASSIGNMENTS</p>
+            <h2>作業統整</h2>
+            <p class="section-desc">依 01–14 實際掃描到的資料夾整理。點擊卡片可展開重點摘要與檔案清單；可依技術主題篩選。</p>
+          </div>
+        </div>
+        <div class="filters" id="filters" aria-label="主題篩選">
+          <!-- JS render -->
+        </div>
+        <div class="cards-grid" id="assignmentsGrid">
+          <!-- JS render -->
+        </div>
+        <div class="note-box" id="assignmentsNote">
+          <strong>掃描備註：</strong>01–14 中目前實際存在的編號資料夾為 03、08、09、10、11、12、13。另有命名實作資料夾 curl01、sp02、git04、docker06、test07 與 lean-minilib（見下方「其他實作盤點」）。
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>其他實作盤點</h3>
+            <p class="section-desc">非 01–14 編號命名，但在專案中實際存在的實作/專案資料夾（依掃描結果列出）。</p>
+          </div>
+          <div class="cards-grid cards-grid-compact" id="othersGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="final-project">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span>MIDTERM &amp; FINAL</p>
+            <h2>期中與期末專案</h2>
+            <p class="section-desc">依實際掃描結果顯示期中作業、期末作業與 EDA 附錄資源。</p>
+          </div>
+        </div>
+
+        <div class="doc-grid">
+          <article class="doc-card">
+            <div class="doc-card-head">
+              <span class="doc-tag">期中作業</span>
+              <span class="doc-status missing">未找到檔案</span>
+            </div>
+            <h3>期中作業.md</h3>
+            <p class="muted">根目錄掃描結果：未找到 <code>期中作業.md</code>。此卡片保留為實際狀態說明，未虛構內容。</p>
+            <div class="doc-placeholder">
+              <div class="placeholder-icon">MD</div>
+              <p>請將 <code>期中作業.md</code> 放置於專案根目錄後，可再補上內容渲染。</p>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <div class="doc-card-head">
+              <span class="doc-tag">期末作業</span>
+              <span class="doc-status missing">未找到檔案</span>
+            </div>
+            <h3>期末作業.md</h3>
+            <p class="muted">根目錄掃描結果：未找到 <code>期末作業.md</code>。此卡片保留為實際狀態說明，未虛構內容。</p>
+            <div class="doc-placeholder">
+              <div class="placeholder-icon">MD</div>
+              <p>請將 <code>期末作業.md</code> 放置於專案根目錄後，可再補上內容渲染。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="resource-grid">
+          <article class="doc-card">
+            <div class="doc-card-head">
+              <span class="doc-tag">附錄資源</span>
+              <span class="doc-status missing">未找到檔案</span>
+            </div>
+            <h3>IC 設計的 EDA.pdf</h3>
+            <p class="muted">根目錄掃描結果：未找到 <code>EDA.pdf</code> / IC 設計 EDA 報告 PDF。以下提供預期檔名的放置說明。</p>
+            <div class="resource-link disabled" aria-disabled="true">
+              <span class="resource-icon">PDF</span>
+              <span class="resource-meta">
+                <strong>EDA.pdf（尚未提供）</strong>
+                <span>放置於根目錄後可作為可檢視/下載附錄</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <div class="doc-card-head">
+              <span class="doc-tag">根目錄文件</span>
+              <span class="doc-status found">已找到</span>
+            </div>
+            <h3>每週檢驗表格（根目錄 .md）</h3>
+            <p class="muted">掃描到根目錄存在一份每週檢驗表格 Markdown（原檔名含非 UTF-8 字元，已轉存為可讀取副本供網站顯示）。內容為課程週次作業連結紀錄。</p>
+            <div class="md-render" id="weeklyMarkdown"></div>
+            <a class="resource-link" href="./docs/weekly-checklist.md" target="_blank" rel="noopener">
+              <span class="resource-icon">MD</span>
+              <span class="resource-meta">
+                <strong>檢視 / 下載每週檢驗表格</strong>
+                <span>docs/weekly-checklist.md</span>
+              </span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="timeline">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span>LEARNING PATH</p>
+            <h2>學習脈絡</h2>
+            <p class="section-desc">從實際掃描到的作業內容，整理 01–14 到期中／期末的主題演進。</p>
+          </div>
+        </div>
+        <div class="timeline" id="timelineList">
+          <!-- JS render -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand"><span class="brand-mark small">SE</span><span>現代軟體工程課程作業整理</span></div>
+        <p class="muted">本頁面內容依專案目錄實際掃描結果產生；未找到的期中／期末／EDA 檔案已明確標示。</p>
+      </div>
+      <div class="footer-meta muted">
+        <span>Static portfolio</span>
+        <span>Cloudflare Workers Assets</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

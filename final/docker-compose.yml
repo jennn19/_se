@@ -1,0 +1,17 @@
+services:
+  dev:
+    build: .
+    command: npm run dev -- --ip 0.0.0.0
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./tests:/app/tests
+      - ./wrangler.toml:/app/wrangler.toml
+
+  test:
+    build: .
+    command: sh -c "npm run typecheck && npm test"
+    profiles:
+      - test

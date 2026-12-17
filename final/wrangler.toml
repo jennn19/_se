@@ -1,0 +1,17 @@
+name = "auction-live-stage"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[durable_objects]
+bindings = [
+  { name = "AUCTION_ROOM", class_name = "AuctionRoom" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AuctionRoom"]

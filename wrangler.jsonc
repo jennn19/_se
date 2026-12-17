@@ -1,0 +1,16 @@
+{
+  "name": "htl-portfolio",
+  "type": "webpack",
+  "workersDev": true,
+  "accountId": "",
+  "routing": {
+    "routes": {
+      "/*": "local"
+    }
+  },
+  "plugins": [],
+  "experimental": {},
+  "env": {
+    "PORT": 8787
+  }
+}
