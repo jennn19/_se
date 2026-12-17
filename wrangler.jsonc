@@ -1,16 +1,7 @@
-{
-  "name": "htl-portfolio",
-  "type": "webpack",
-  "workersDev": true,
-  "accountId": "",
-  "routing": {
-    "routes": {
-      "/*": "local"
-    }
-  },
-  "plugins": [],
-  "experimental": {},
-  "env": {
-    "PORT": 8787
+﻿{
+  "name": "se-portfolio",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./public"
   }
 }
