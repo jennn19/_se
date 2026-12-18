@@ -73,12 +73,12 @@ npm install
 npm run dev
 ```
 
-Wrangler 預設監聽 `http://127.0.0.1:8787`：
+Wrangler 預設監聽 <https://auction-live-stage.fridge-recipe-master.workers.dev/>：
 
-- 首頁：<http://127.0.0.1:8787/>
-- 管理後台：<http://127.0.0.1:8787/admin>
-- 投影主控台：<http://127.0.0.1:8787/stage>
-- 手機出價：<http://127.0.0.1:8787/bid>
+- 首頁：<https://auction-live-stage.fridge-recipe-master.workers.dev/>
+- 管理後台：<https://auction-live-stage.fridge-recipe-master.workers.dev/admin>
+- 投影主控台：<https://auction-live-stage.fridge-recipe-master.workers.dev/stage>
+- 手機出價：<https://auction-live-stage.fridge-recipe-master.workers.dev/bid>
 
 操作流程：先在 `/admin` 登入並按「開始競拍」→ 打開 `/stage` 投影 → 手機掃 QR Code 進入 `/bid` 儲存暱稱並出價 → 倒數歸零或管理後台按「提早結束並結標」→ `/stage` 播放「恭喜得標」動畫。
 

@@ -60,6 +60,7 @@
     .project-meta{padding:12px 18px;display:flex;gap:8px;flex-wrap:wrap}
     .tag{background:#EBF3F7;color:var(--accent);font-size:0.78rem;font-weight:600;padding:3px 10px;border-radius:999px}
     .project-detail{display:none;padding:10px 18px 14px;font-size:0.88rem;color:var(--muted);border-top:1px dashed var(--border)}
+    .project-github-link{display:block;margin-top:10px;padding:8px 12px;background:var(--accent);color:#fff;font-size:0.85rem;border-radius:8px;text-align:center;width:100%}
     .project-card.open .project-detail{display:block}
 
     .final-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}
@@ -136,36 +137,43 @@
           <div class="project-header"><h3>curl01</h3><span class="expand-hint">點擊展開</span></div>
           <div class="project-meta"><span class="tag">Python</span><span class="tag">curl</span></div>
           <div class="project-detail">練習以 curl 與 Python 傳送 HTTP 請求並檢視回應內容。</div>
+<a class="project-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer">前往 GitHub 查看 ↗</a>
         </div>
         <div class="project-card">
           <div class="project-header"><h3>sp02</h3><span class="expand-hint">點擊展開</span></div>
           <div class="project-meta"><span class="tag">Flask</span><span class="tag">SQLite</span></div>
           <div class="project-detail">使用 Flask 搭配 SQLite 實作校務與學生選課功能。</div>
+<a class="project-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer">前往 GitHub 查看 ↗</a>
         </div>
         <div class="project-card">
           <div class="project-header"><h3>git04</h3><span class="expand-hint">點擊展開</span></div>
           <div class="project-meta"><span class="tag">Git</span><span class="tag">flow</span></div>
           <div class="project-detail">演練 Git 分支管理、合併與版本控制工作流程。</div>
+<a class="project-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer">前往 GitHub 查看 ↗</a>
         </div>
         <div class="project-card">
           <div class="project-header"><h3>docker06</h3><span class="expand-hint">點擊展開</span></div>
           <div class="project-meta"><span class="tag">Docker</span><span class="tag">microservices</span></div>
           <div class="project-detail">透過容器化與 Docker Compose 編排微服務環境。</div>
+<a class="project-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer">前往 GitHub 查看 ↗</a>
         </div>
         <div class="project-card">
           <div class="project-header"><h3>test07</h3><span class="expand-hint">點擊展開</span></div>
           <div class="project-meta"><span class="tag">Testing</span><span class="tag">Web</span></div>
           <div class="project-detail">進行網站功能與端對端（E2E）自動化測試驗證。</div>
+<a class="project-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer">前往 GitHub 查看 ↗</a>
         </div>
         <div class="project-card">
           <div class="project-header"><h3>lean-minilib</h3><span class="expand-hint">點擊展開</span></div>
           <div class="project-meta"><span class="tag">Lean</span><span class="tag">math</span></div>
           <div class="project-detail">使用 Lean 撰寫形式化數學定義與證明練習。</div>
+<a class="project-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer">前往 GitHub 查看 ↗</a>
         </div>
         <div class="project-card">
           <div class="project-header"><h3>final</h3><span class="expand-hint">點擊展開</span></div>
           <div class="project-meta"><span class="tag">Workers</span><span class="tag">Auction</span></div>
           <div class="project-detail">單房間即時多人競拍與結標展示台期末專案。</div>
+<a class="project-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer">前往 GitHub 查看 ↗</a>
         </div>
       </div>
     </section>
@@ -267,6 +275,13 @@
             const text = card.querySelector('.project-meta').textContent.toLowerCase();
             card.style.display = key === 'all' || text.includes(key) ? '' : 'none';
           });
+        });
+      });
+
+      const githubLinks = document.querySelectorAll('.project-github-link');
+      githubLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.stopPropagation();
         });
       });
 
